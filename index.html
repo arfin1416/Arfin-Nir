@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Arfin Rahman Nirjona - Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #001f3f;
+      color: #ffffff;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background-color: #001a35;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    nav {
+      display: none;
+    }
+
+    .menu-icon {
+      display: block;
+      cursor: pointer;
+      font-size: 28px;
+      color: #ffffff;
+    }
+
+    .menu-list {
+      display: none;
+      position: absolute;
+      top: 60px;
+      right: 20px;
+      background-color: #002b5c;
+      border: 1px solid #ffffff;
+      padding: 10px;
+    }
+
+    .menu-list a {
+      display: block;
+      color: #ffffff;
+      padding: 10px;
+      text-decoration: none;
+    }
+
+    .menu-list a:hover {
+      background-color: #ffffff;
+      color: #001f3f;
+    }
+
+    .banner {
+      text-align: center;
+      padding: 100px 20px 50px;
+    }
+
+    .banner img {
+      border-radius: 50%;
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      margin-bottom: 20px;
+    }
+
+    .typing {
+      font-size: 28px;
+      font-weight: bold;
+      height: 40px;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 2px solid #ffffff;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 60px 20px;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 30px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: auto;
+      border: 2px solid #ffffff;
+      border-radius: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #001a35;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Arfin</div>
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+    <div class="menu-list" id="menuList">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#banner">Banner</a>
+      <a href="#visiting">Visiting Card</a>
+      <a href="#logo">Logo</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <div class="banner">
+    <img src="https://github.com/arfin1416/Arfin-Portfolio/blob/main/self%20intro.png?raw=true" alt="Profile Picture">
+    <div class="typing" id="typingText"></div>
+  </div>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p style="text-align: center; max-width: 800px; margin: 0 auto; font-size: 18px;">
+      Hello! I'm Arfin Rahman Nirjona — a passionate and creative graphic designer and digital marketer with a strong eye for detail and aesthetics, and a dedicated digital marketer who understands how to blend visuals with strategy. With over a year of hands-on experience in both fields, I help brands communicate their message effectively through impactful designs and smart marketing.
+    </p>
+  </section>
+
+  <section id="services">
+    <h2>Services</h2>
+    <ul style="list-style: none; text-align: center; font-size: 18px;">
+      <li>✔️ Banner Design</li>
+      <li>✔️ Logo Design</li>
+      <li>✔️ Visiting Card Design</li>
+      <li>✔️ Digital Marketing</li>
+    </ul>
+  </section>
+
+  <section id="banner">
+    <h2>Banner Designs</h2>
+    <div class="gallery">
+      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/Dark%20Gray%20Simple%20Product%20Catalog%20Instagram%20Post.png?raw=true" alt="">
+      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/banner2.png?raw=true" alt="">
+      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/banner3.png?raw=true" alt="">
+    </div>
+  </section>
+
+  <section id="visiting">
+    <h2>Visiting Cards</h2>
+    <div class="gallery">
+      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/500453080_122166332282572421_1758112412300383338_n.jpg?raw=true" alt="">
+      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/visiting2.jpg?raw=true" alt="">
+      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/visiting3.jpg?raw=true" alt="">
+    </div>
+  </section>
+
+  <section id="logo">
+    <h2>Logo Designs</h2>
+    <div class="gallery">
+      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/59938503-06a2-4f64-afec-ffe0760ea2c1.png?raw=true" alt="">
+      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/logo2.png?raw=true" alt="">
+      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/logo3.png?raw=true" alt="">
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p style="text-align: center; font-size: 18px;">📧 arnir1416@gmail.com</p>
+  </section>
+
+  <footer>
+    &copy; 2025 Arfin Rahman Nirjona. All Rights Reserved.
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById("menuList");
+      menu.style.display = (menu.style.display === "block") ? "none" : "block";
+    }
+
+    const text = ["Arfin Rahman Nirjona", "Graphic Designer", "Digital Marketer"];
+    let count = 0;
+    let index = 0;
+    let currentText = "";
+    let letter = "";
+
+    (function type() {
+      if (count === text.length) count = 0;
+      currentText = text[count];
+      letter = currentText.slice(0, ++index);
+
+      document.getElementById("typingText").textContent = letter;
+
+      if (letter.length === currentText.length) {
+        count++;
+        index = 0;
+        setTimeout(type, 1000);
+      } else {
+        setTimeout(type, 100);
+      }
+    })();
+  </script>
+</body>
+</html>

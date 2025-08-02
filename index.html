@@ -1,26 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Arfin Rahman Nirjona - Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arfin Rahman Nirjona</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --primary-color: #0a192f;
+      --secondary-color: #ffffff;
+      --accent-color: #38f137;
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Segoe UI', sans-serif;
-    }
-
-    body {
-      background-color: #001f3f;
-      color: #ffffff;
       scroll-behavior: smooth;
     }
 
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--primary-color);
+      color: var(--secondary-color);
+    }
+
     header {
-      background-color: #001a35;
-      padding: 20px;
+      background-color: var(--primary-color);
+      padding: 1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -29,201 +38,219 @@
       z-index: 1000;
     }
 
-    .logo {
-      font-size: 24px;
-      font-weight: bold;
-      color: #ffffff;
+    header h1 {
+      color: var(--accent-color);
     }
 
-    nav {
-      display: none;
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
     }
 
-    .menu-icon {
-      display: block;
-      cursor: pointer;
-      font-size: 28px;
-      color: #ffffff;
-    }
-
-    .menu-list {
-      display: none;
-      position: absolute;
-      top: 60px;
-      right: 20px;
-      background-color: #002b5c;
-      border: 1px solid #ffffff;
-      padding: 10px;
-    }
-
-    .menu-list a {
-      display: block;
-      color: #ffffff;
-      padding: 10px;
+    nav ul li a {
+      color: var(--secondary-color);
       text-decoration: none;
+      font-weight: 500;
     }
 
-    .menu-list a:hover {
-      background-color: #ffffff;
-      color: #001f3f;
-    }
-
-    .banner {
+    .hero {
       text-align: center;
-      padding: 100px 20px 50px;
+      padding: 3rem 1rem;
     }
 
-    .banner img {
+    .hero img {
+      width: 160px;
       border-radius: 50%;
-      width: 150px;
-      height: 150px;
-      object-fit: cover;
-      margin-bottom: 20px;
+      margin-bottom: 1rem;
     }
 
-    .typing {
-      font-size: 28px;
-      font-weight: bold;
-      height: 40px;
-      overflow: hidden;
-      white-space: nowrap;
-      border-right: 2px solid #ffffff;
-      width: 100%;
-      max-width: 600px;
-      margin: 0 auto;
+    .hero h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent-color);
+    }
+
+    .hero h3 {
+      font-size: 1.2rem;
+      color: var(--secondary-color);
     }
 
     section {
-      padding: 60px 20px;
+      padding: 2rem 1rem;
+      max-width: 900px;
+      margin: auto;
     }
 
-    h2 {
-      text-align: center;
-      font-size: 32px;
-      margin-bottom: 30px;
+    h2.section-title {
+      font-size: 1.8rem;
+      color: var(--accent-color);
+      margin-bottom: 1rem;
+    }
+
+    .services ul {
+      list-style: none;
+      line-height: 2;
+    }
+
+    .services li {
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .services li:hover {
+      color: var(--accent-color);
     }
 
     .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
     }
 
     .gallery img {
       width: 100%;
-      height: auto;
-      border: 2px solid #ffffff;
       border-radius: 10px;
+      filter: brightness(90%);
+      transition: transform 0.3s ease, filter 0.3s ease;
+      loading: lazy;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.03);
+      filter: brightness(100%);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    form input, form textarea {
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    form button {
+      padding: 0.8rem;
+      background-color: var(--accent-color);
+      color: var(--primary-color);
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    form button:hover {
+      background-color: #2bd42b;
     }
 
     footer {
       text-align: center;
-      padding: 20px;
-      background-color: #001a35;
-      color: #ffffff;
+      padding: 2rem 1rem;
+      background-color: #06121f;
+      color: #aaa;
     }
   </style>
 </head>
-<body>
 
+<body>
   <header>
-    <div class="logo">Arfin</div>
-    <div class="menu-icon" onclick="toggleMenu()">☰</div>
-    <div class="menu-list" id="menuList">
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#banner">Banner</a>
-      <a href="#visiting">Visiting Card</a>
-      <a href="#logo">Logo</a>
-      <a href="#contact">Contact</a>
-    </div>
+    <h1>Arfin Rahman Nirjona</h1>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <div class="banner">
-    <img src="https://github.com/arfin1416/Arfin-Portfolio/blob/main/self%20intro.png?raw=true" alt="Profile Picture">
-    <div class="typing" id="typingText"></div>
+  <div class="hero">
+    <img src="https://github.com/arfin1416/Arfin-Portfolio/blob/main/self%20intro.png?raw=true" alt="Arfin Rahman Nirjona">
+    <h2>Hello! I'm Arfin Rahman Nirjona</h2>
+    <h3>Creative Graphic Designer & Digital Marketer</h3>
   </div>
 
   <section id="about">
-    <h2>About Me</h2>
-    <p style="text-align: center; max-width: 800px; margin: 0 auto; font-size: 18px;">
-      Hello! I'm Arfin Rahman Nirjona — a passionate and creative graphic designer and digital marketer with a strong eye for detail and aesthetics, and a dedicated digital marketer who understands how to blend visuals with strategy. With over a year of hands-on experience in both fields, I help brands communicate their message effectively through impactful designs and smart marketing.
-    </p>
+    <h2 class="section-title">About Me</h2>
+    <p>Hello! I'm Arfin Rahman Nirjona — a passionate and creative graphic designer and digital marketer with a strong eye for detail and aesthetics. With over a year of hands-on experience in both fields, I help brands communicate their message effectively through impactful designs and smart marketing.</p>
   </section>
 
-  <section id="services">
-    <h2>Services</h2>
-    <ul style="list-style: none; text-align: center; font-size: 18px;">
-      <li>✔️ Banner Design</li>
-      <li>✔️ Logo Design</li>
-      <li>✔️ Visiting Card Design</li>
-      <li>✔️ Digital Marketing</li>
+  <section id="services" class="services">
+    <h2 class="section-title">Services</h2>
+    <ul>
+      <li onclick="scrollToContact()">🎨 Banner Design</li>
+      <li onclick="scrollToContact()">🧩 Logo Design</li>
+      <li onclick="scrollToContact()">💳 Visiting Card Design</li>
+      <li onclick="scrollToContact()">📱 Social Media Post Design</li>
+      <li onclick="scrollToContact()">📄 Flyer & Brochure Design</li>
+      <li onclick="scrollToContact()">📦 Product Packaging Design</li>
+      <li onclick="scrollToContact()">👕 T-shirt Design</li>
+      <li onclick="scrollToContact()">🖼️ Mockup Presentation Design</li>
+      <li onclick="scrollToContact()">🎨 Branding Kit (color palette, typography)</li>
+      <li onclick="scrollToContact()">📘 Facebook Page Management</li>
+      <li onclick="scrollToContact()">📸 Instagram Marketing</li>
+      <li onclick="scrollToContact()">🗓️ Content Planning & Scheduling</li>
+      <li onclick="scrollToContact()">📈 Ad Campaign Setup</li>
+      <li onclick="scrollToContact()">🔍 Basic SEO Optimization</li>
+      <li onclick="scrollToContact()">📧 Email Marketing Design</li>
+      <li onclick="scrollToContact()">🏷️ Hashtag Strategy & Research</li>
     </ul>
   </section>
 
-  <section id="banner">
-    <h2>Banner Designs</h2>
+  <section id="gallery">
+    <h2 class="section-title">Portfolio</h2>
+    <h3 style="color: var(--accent-color);">Visiting Card Designs</h3>
     <div class="gallery">
-      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/Dark%20Gray%20Simple%20Product%20Catalog%20Instagram%20Post.png?raw=true" alt="">
-      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/banner2.png?raw=true" alt="">
-      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/banner3.png?raw=true" alt="">
+      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/509441327_122166402392572421_5315134845118935244_n.jpg?raw=true" alt="Visiting Card Design" loading="lazy">
     </div>
-  </section>
 
-  <section id="visiting">
-    <h2>Visiting Cards</h2>
+    <h3 style="color: var(--accent-color); margin-top:2rem;">Logo Designs</h3>
     <div class="gallery">
-      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/500453080_122166332282572421_1758112412300383338_n.jpg?raw=true" alt="">
-      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/visiting2.jpg?raw=true" alt="">
-      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/visiting3.jpg?raw=true" alt="">
+      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/509440048_122166332240572421_6137165903450603955_n.jpg?raw=true" alt="Logo Design" loading="lazy">
+      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/logo%202.jpg?raw=true" alt="Logo 2" loading="lazy">
     </div>
-  </section>
 
-  <section id="logo">
-    <h2>Logo Designs</h2>
+    <h3 style="color: var(--accent-color); margin-top:2rem;">Banner Designs</h3>
     <div class="gallery">
-      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/59938503-06a2-4f64-afec-ffe0760ea2c1.png?raw=true" alt="">
-      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/logo2.png?raw=true" alt="">
-      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/logo3.png?raw=true" alt="">
+      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/501218305_1033841138857735_6554678662204562242_n%20(1).jpg?raw=true" alt="Banner Work" loading="lazy">
+      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/banner%20work%202.jpg?raw=true" alt="Banner 2" loading="lazy">
+      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/banner%20work%203.jpg?raw=true" alt="Banner 3" loading="lazy">
+    </div>
+
+    <h3 style="color: var(--accent-color); margin-top:2rem;">Product Posts</h3>
+    <div class="gallery">
+      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/504910220_1035799835328532_401736551772320375_n.jpg?raw=true" alt="Product Post" loading="lazy">
+      <img src="https://github.com/arfin1416/A.R-Nirjona/blob/main/product%20post%202.jpg?raw=true" alt="Product Post 2" loading="lazy">
     </div>
   </section>
 
   <section id="contact">
-    <h2>Contact</h2>
-    <p style="text-align: center; font-size: 18px;">📧 arnir1416@gmail.com</p>
+    <h2 class="section-title">Contact</h2>
+    <form action="mailto:arnir1416@gmail.com" method="POST" enctype="text/plain">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
   </section>
 
   <footer>
-    &copy; 2025 Arfin Rahman Nirjona. All Rights Reserved.
+    &copy; 2025 Arfin Rahman Nirjona. All rights reserved.
   </footer>
 
   <script>
-    function toggleMenu() {
-      const menu = document.getElementById("menuList");
-      menu.style.display = (menu.style.display === "block") ? "none" : "block";
+    function scrollToContact() {
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
     }
-
-    const text = ["Arfin Rahman Nirjona", "Graphic Designer", "Digital Marketer"];
-    let count = 0;
-    let index = 0;
-    let currentText = "";
-    let letter = "";
-
-    (function type() {
-      if (count === text.length) count = 0;
-      currentText = text[count];
-      letter = currentText.slice(0, ++index);
-
-      document.getElementById("typingText").textContent = letter;
-
-      if (letter.length === currentText.length) {
-        count++;
-        index = 0;
-        setTimeout(type, 1000);
-      } else {
-        setTimeout(type, 100);
-      }
-    })();
   </script>
 </body>
+
 </html>
